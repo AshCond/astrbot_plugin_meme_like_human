@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import gzip
 import json
+import re
 import sys
 import tempfile
 import types
@@ -421,7 +422,7 @@ class PanelApiTest(unittest.TestCase):
             token = "call('" + sub + "'"
             self.assertIn(token, html, f"前端缺少接口调用: {sub}")
         meta = (ROOT / "metadata.yaml").read_text(encoding="utf-8")
-        self.assertIn("version: 1.2.0", meta)
+        self.assertIn("version: 1.2.1", meta)
         self.assertIn("views:", meta)
         self.assertIn("name: panel", meta)
         self.assertIn("target: plugin_page", meta)
@@ -487,6 +488,22 @@ class MemeV2Test(unittest.TestCase):
                 await kb2.terminate()
 
         asyncio.run(run())
+
+
+class MemeDataTest(unittest.TestCase):
+    def test_bundled_data_has_10k_and_examples(self):
+        path = ROOT / "data" / "memes.json.gz"
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            data = json.load(f)
+        entries = data["entries"]
+        self.assertGreaterEqual(len(entries), 10000)
+        self.assertEqual(data["count"], len(entries))
+        terms = {e["t"] for e in entries}
+        for t in ("进攻D点", "某建国/某桂芬", "神经病", "安东星"):
+            self.assertIn(t, terms)
+        keys = [re.sub(r"[\s\W_]+", "", e["t"]).lower() for e in entries]
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertTrue(all((e.get("m") or "").strip() for e in entries))
 
 
 if __name__ == "__main__":

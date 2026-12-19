@@ -23,7 +23,7 @@ except Exception:  # pragma: no cover
     _web_request = None
 
 PLUGIN_NAME = "astrbot_plugin_meme_like_human"
-PLUGIN_VERSION = "1.2.0"
+PLUGIN_VERSION = "1.2.1"
 AUDIT_MAX_BYTES = 2 * 1024 * 1024
 AUDIT_KEEP = 3
 

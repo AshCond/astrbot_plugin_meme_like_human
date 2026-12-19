@@ -103,7 +103,7 @@
   },
   "auto_update_dict": {
     "description": "后台自动更新词库",
-    "hint": "旧版 AI 泛词库源已停用；现在词库来自 cnmeme.wiki 快照，随插件版本更新。手动新增/修改的条目不会被覆盖",
+    "hint": "旧版 AI 泛词库源已停用；现在词库来自 cnmeme.wiki 与萌娘百科快照，随插件版本更新。手动新增/修改的条目不会被覆盖",
     "type": "bool",
     "default": true,
     "condition": {

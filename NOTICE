@@ -21,7 +21,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 1. 词库数据 data/memes.json(.gz)
    ------------------------------------------------------------------
    来源：梗维基 cnmeme.wiki 公开接口（https://cnmeme.wiki/api/v1/public/memes）
-   版权归 cnmeme.wiki 及原作者所有；本插件仅做本地缓存与检索，并在每条词条中保留来源链接。
+   补充来源：萌娘百科公开页面（https://zh.moegirl.org.cn，作品梗 / 网络流行语句 / 迷因分类）
+   版权归 cnmeme.wiki、萌娘百科及原作者所有；本插件仅做本地缓存与检索，并在每条词条中保留来源链接。
    已过滤颜文字、普通食物与日常词，只保留有出处/用法的网络梗。
    面板升级与词库重构：娜莉灵。
    注意：本插件代码部分（*.py 等）适用前述 AGPL-3.0。
